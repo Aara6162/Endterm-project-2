@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinVue | Personal Budget Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="brand">
+                <h1>FinVue</h1>
+                <p>Smart Expense Management</p>
+            </div>
+            <div class="search-area">
+                <input type="text" id="search-input" placeholder="Search transactions...">
+            </div>
+        </header>
+
+        <section class="top-stats">
+            <div class="stat-box">
+                <small>Initial Budget</small>
+                <h3>₹10,000</h3>
+            </div>
+            <div class="stat-box">
+                <small>Total Expenses</small>
+                <h3 id="total-spent" class="danger-text">₹0</h3>
+            </div>
+            <div class="stat-box highlighted">
+                <small>Remaining Balance</small>
+                <h3 id="current-balance">₹10,000</h3>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <div class="control-panel">
+                <div class="card">
+                    <h3>New Transaction</h3>
+                    <form id="expense-form">
+                        <input type="text" id="t-name" placeholder="Item Name (e.g., Grocery, Rent)" required>
+                        <div class="input-row">
+                            <input type="number" id="t-amount" placeholder="Amount" required>
+                            <select id="t-cat">
+                                <option value="Living Essentials">Living Essentials</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Food">Food</option>
+                                <option value="Health & Wellness">Health & Wellness</option>
+                                <option value="Miscellaneous">Miscellaneous</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="primary-btn">Add to Ledger</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Category Breakdown</h3>
+                    <div id="category-summary">
+                        </div>
+                </div>
+
+                <div class="card">
+                    <h3>Budget Progress</h3>
+                    <div class="progress-track">
+                        <div id="progress-bar" class="progress-fill"></div>
+                    </div>
+                    <span id="progress-status">0% used</span>
+                </div>
+            </div>
+
+            <div class="history-panel">
+                <div class="card list-card">
+                    <div class="list-header">
+                        <h3>Transaction History</h3>
+                        <select id="filter-cat">
+                            <option value="All">All Categories</option>
+                            <option value="Living Essentials">Living Essentials</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Food">Food</option>
+                            <option value="Health & Wellness">Health & Wellness</option>
+                            <option value="Miscellaneous">Miscellaneous</option>
+                        </select>
+                    </div>
+                    <ul id="transaction-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
